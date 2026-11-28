@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Campus Dashboard</title>
+
+<style>
+
+/* 1. CSS DESIGN TOKENS - LIGHT MODE */
+
+:root {
+    --primary-color: #4361ee;
+    --bg-color: #f4f6fc;
+    --card-bg: #ffffff;
+    --text-color: #222;
+    --border-color: #e0e4ef;
+    --secondary-text: #687086;
+    --shadow: 0 5px 18px rgba(0,0,0,0.08);
+    --spacing: 20px;
+}
+
+/* 2. DARK MODE */
+
+[data-theme="dark"] {
+    --primary-color: #8295ff;
+    --bg-color: #151a2b;
+    --card-bg: #222a40;
+    --text-color: #ffffff;
+    --border-color: #39425a;
+    --secondary-text: #c0c8dc;
+    --shadow: 0 5px 18px rgba(0,0,0,0.3);
+}
+
+/* 3. GENERAL STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    transition: background 0.3s, color 0.3s;
+}
+
+/* HEADER */
+
+header {
+    background: var(--card-bg);
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+}
+
+.logo {
+    color: var(--primary-color);
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--primary-color);
+}
+
+/* THEME BUTTON */
+
+.theme-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+.theme-btn:hover {
+    transform: scale(1.05);
+    opacity: 0.85;
+}
+
+/* DASHBOARD */
+
+.container {
+    padding: 35px 6%;
+}
+
+.container h1 {
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: var(--secondary-text);
+    margin-bottom: 30px;
+}
+
+/* 4. CONTAINER QUERIES */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing);
+    container-type: inline-size;
+}
+
+/* INFORMATION CARDS */
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s,
+                background 0.3s, border-color 0.3s;
+
+    opacity: 0;
+    animation: slideUp 0.7s ease forwards;
+}
+
+.card:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.card:nth-child(4) {
+    animation-delay: 0.45s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(67,97,238,0.2);
+}
+
+.card h2 {
+    color: var(--primary-color);
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--secondary-text);
+    line-height: 1.6;
+}
+
+/* 5. :HAS() SELECTOR */
+
+.card:has(.important) {
+    border: 2px solid var(--primary-color);
+    background: var(--card-bg);
+}
+
+.card:has(.important) h2::after {
+    content: " ★";
+}
+
+/* BUTTON INSIDE CARDS */
+
+.card button {
+    margin-top: 18px;
+    padding: 10px 16px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.card button:hover {
+    transform: scale(1.05);
+}
+
+/* CONTAINER QUERY */
+
+@container (max-width: 550px) {
+    .card {
+        padding: 16px;
+    }
+
+    .card h2 {
+        font-size: 18px;
+    }
+}
+
+@container (min-width: 800px) {
+    .card {
+        padding: 30px;
+    }
+}
+
+/* ENTRANCE ANIMATION */
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--secondary-text);
+    margin-top: 30px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 650px) {
+    header {
+        flex-direction: column;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .card {
+        opacity: 1;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+        🎓 SMART CAMPUS
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#clubs">Clubs</a>
+        <a href="#services">Services</a>
+    </nav>
+
+    <button class="theme-btn" id="themeToggle"
+            aria-label="Switch to dark mode">
+        🌙 Dark Mode
+    </button>
+
+</header>
+
+<!-- DASHBOARD -->
+
+<main class="container" id="home">
+
+    <h1>Welcome to Smart Campus Dashboard</h1>
+
+    <p class="subtitle">
+        Explore campus activities, events, announcements
+        and student services.
+    </p>
+
+    <section class="dashboard">
+
+        <!-- CARD 1 -->
+
+        <div class="card" id="events">
+            <h2>📅 Campus Events</h2>
+
+            <p>
+                Stay updated with upcoming workshops,
+                technical fests, seminars and college events.
+            </p>
+
+            <button onclick="showMessage('Campus Events')">
+                Explore Events
+            </button>
+        </div>
+
+        <!-- CARD 2 -->
+
+        <div class="card" id="clubs">
+            <h2>👥 Student Clubs</h2>
+
+            <p>
+                Join technical clubs, coding communities,
+                cultural groups and sports activities.
+            </p>
+
+            <button onclick="showMessage('Student Clubs')">
+                Explore Clubs
+            </button>
+        </div>
+
+        <!-- CARD 3 -->
+
+        <div class="card">
+            <h2>📢 Announcements</h2>
+
+            <p class="important">
+                Important: Check the latest college
+                notifications, examination updates
+                and academic announcements.
+            </p>
+
+            <button onclick="showMessage('Announcements')">
+                View Updates
+            </button>
+        </div>
+
+        <!-- CARD 4 -->
+
+        <div class="card" id="services">
+            <h2>🏫 Campus Services</h2>
+
+            <p>
+                Access library facilities, student support,
+                transport information and campus resources.
+            </p>
+
+            <button onclick="showMessage('Campus Services')">
+                View Services
+            </button>
+        </div>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>© 2026 Smart Campus Dashboard | All Rights Reserved</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const themeButton = document.getElementById("themeToggle");
+
+themeButton.addEventListener("click", function() {
+
+    const currentTheme =
+        document.documentElement.getAttribute("data-theme");
+
+    if (currentTheme === "dark") {
+
+        document.documentElement.setAttribute("data-theme", "light");
+
+        themeButton.innerHTML = "🌙 Dark Mode";
+        themeButton.setAttribute("aria-label", "Switch to dark mode");
+
+    } else {
+
+        document.documentElement.setAttribute("data-theme", "dark");
+
+        themeButton.innerHTML = "☀️ Light Mode";
+        themeButton.setAttribute("aria-label", "Switch to light mode");
+
+    }
+
+});
+
+// CARD BUTTON FUNCTION
+
+function showMessage(section) {
+    alert("Welcome to " + section + " section!");
+}
+
+</script>
+
+</body>
+</html>
